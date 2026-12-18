@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "taskcatch-desktop"
+version = "0.1.0"
+description = "Local-first task inbox for desktop messages"
+requires-python = ">=3.11"
+dependencies = [
+    "PySide6-Essentials==6.8.3",
+    "winrt-Windows.UI.Notifications.Management==4!10.0.28000.3231; sys_platform == 'win32'",
+    "winrt-Windows.UI.Notifications==4!10.0.28000.3231; sys_platform == 'win32'",
+    "winrt-Windows.ApplicationModel==4!10.0.28000.3231; sys_platform == 'win32'",
+    "winrt-Windows.Foundation.Collections==4!10.0.28000.3231; sys_platform == 'win32'",
+    "winrt-Windows.Foundation==4!10.0.28000.3231; sys_platform == 'win32'",
+    "pyobjc-framework-ApplicationServices>=10.3,<13; sys_platform == 'darwin'",
+    "pyobjc-framework-Cocoa>=10.3,<13; sys_platform == 'darwin'",
+]
+
+[project.gui-scripts]
+taskcatch = "taskcatch.app:main"
+
+[tool.setuptools]
+packages = ["taskcatch"]
+
+[tool.ruff]
+line-length = 104
